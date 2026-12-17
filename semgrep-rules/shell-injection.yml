@@ -1,0 +1,15 @@
+
+rules:
+  - id: python-shell-injection
+    languages:
+      - python
+    severity: ERROR
+    message: "Potential shell injection: avoid using shell=True with untrusted input."
+    metadata:
+      category: security
+      technology:
+        - python
+      cwe:
+        - "CWE-78"
+    patterns:
+      - pattern: subprocess.$FUNC(..., shell=True, ...)

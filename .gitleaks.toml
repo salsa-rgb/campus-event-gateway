@@ -1,0 +1,10 @@
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "campus-api-token"
+description = "Detect custom Campus API Token"
+regex = '''CAMPUS_API_TOKEN\s*=\s*["']?([A-Za-z0-9_-]{20,})'''
+secretGroup = 1
+keywords = ["CAMPUS_API_TOKEN"]
