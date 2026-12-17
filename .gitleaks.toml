@@ -1,10 +1,8 @@
-
 [extend]
 useDefault = true
 
 [[rules]]
-id = "campus-api-token"
-description = "Detect custom Campus API Token"
-regex = '''CAMPUS_API_TOKEN\s*=\s*["']?([A-Za-z0-9_-]{20,})'''
-secretGroup = 1
-keywords = ["CAMPUS_API_TOKEN"]
+id = "undiknas-internal-api-key"
+description = "Undiknas Internal API Key"
+regex = '''UNDIKNAS-SEC-[A-Z0-9]{16}'''
+keywords = ["UNDIKNAS-SEC-"]

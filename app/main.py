@@ -1,5 +1,6 @@
 
 import os
+import subprocess
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
@@ -75,3 +76,20 @@ def register_event(payload: RegistrationPayload):
         status_code=404,
         detail="Kode seminar tidak ditemukan"
     )
+
+
+@app.get("/api/ping")
+def ping(host: str):
+    process = subprocess.Popen(
+        f"ping -c 1 {host}",
+        shell=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE
+    )
+
+    stdout, stderr = process.communicate()
+
+    return {
+        "output": stdout.decode(),
+        "error": stderr.decode()
+    }

@@ -21,7 +21,7 @@ jobs:
           fetch-depth: 0
 
       - name: Run Gitleaks
-        run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest dir /repo --redact=100 --verbose
+        run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest dir /repo --config /repo/.gitleaks.toml --redact=100 --verbose
 
   trivy:
     name: Trivy Filesystem Scan
@@ -50,4 +50,6 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Run Semgrep
-        run: semgrep scan --config auto --error app/
+        run: |
+          semgrep scan --config auto --error app/
+          semgrep scan --config semgrep-rules/shell-injection.yml --error app/
